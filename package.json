@@ -1,0 +1,12 @@
+{
+  "name": "clickwise",
+  "version": "1.0.0",
+  "description": "CLICKWISE - cyber safety platform for phishing, digital arrest scams and malicious apps",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\""
+  }
+}

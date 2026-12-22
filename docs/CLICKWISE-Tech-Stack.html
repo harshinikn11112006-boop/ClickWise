@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CLICKWISE · Technology Stack &amp; Technical Documentation</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { --ink:#14122A; --muted:#5E5B73; --line:#DCDAE8; --cyan:#0FB5CC; --violet:#7C3AED; --soft:#F4F3FA; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Nirmala UI', Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; margin: 0; }
+  code, .mono { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .9em; }
+  code { background: var(--soft); padding: 0 .3em; border-radius: 3px; }
+  h1 { font-size: 30pt; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: 15pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+  h2 .n { color: var(--violet); margin-right: 6px; }
+  h3 { font-size: 11.5pt; margin: 14px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 8px; padding-left: 20px; }
+  li { margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.2pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid var(--line); }
+  th { background: var(--ink); color: #fff; font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #FAFAFD; }
+  .page-break { break-before: page; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; padding: 10mm 4mm 4mm; }
+  .cover .brand { display: flex; align-items: center; gap: 14px; }
+  .cover .tag { display: inline-block; background: linear-gradient(90deg, #3BE8FF, #A855F7); color: #14122A; font-weight: 700; padding: 4px 12px; border-radius: 99px; font-size: 10pt; }
+  .cover .title { font-size: 44pt; font-weight: 800; line-height: 1; letter-spacing: -.03em; margin: 14px 0 10px; }
+  .cover .title b { background: #14122A; color: #3BE8FF; padding: 0 .15em; border-radius: 8px; }
+  .cover .sub { font-size: 15pt; color: var(--muted); max-width: 150mm; }
+  .cover .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cover .stat { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .cover .stat b { display: block; font-size: 20pt; }
+  .cover .stat span { color: var(--muted); font-size: 9pt; }
+  .callout { background: var(--soft); border-left: 4px solid var(--violet); padding: 9px 12px; border-radius: 0 8px 8px 0; margin: 8px 0 12px; }
+  .chips span { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; margin: 0 4px 5px 0; font-size: 8.8pt; background: #fff; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tree { font-family: Consolas, monospace; font-size: 8.8pt; background: var(--soft); padding: 10px 12px; border-radius: 8px; white-space: pre; line-height: 1.45; }
+  .formula { font-family: Consolas, monospace; background: #14122A; color: #3BE8FF; padding: 8px 12px; border-radius: 8px; display: inline-block; margin: 4px 0 10px; }
+  .lvl { display: inline-block; padding: 1px 8px; border-radius: 99px; color: #fff; font-weight: 700; font-size: 8.5pt; }
+  .small { font-size: 8.8pt; color: var(--muted); }
+  svg text { font-family: 'Segoe UI', Arial, sans-serif; }
+  .toc { columns: 2; column-gap: 24px; padding-left: 18px; }
+  .toc li { margin-bottom: 3px; }
+  .foot-note { margin-top: 18px; font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div>
+    <div class="brand">
+      <svg width="54" height="54" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE8FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#14122A"/><path d="M32 12 48 18v12c0 11-7 19-16 22-9-3-16-11-16-22V18z" fill="url(#g)"/><path d="m24 32 6 6 11-12" fill="none" stroke="#14122A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="tag">Technical Documentation · v1.0.0</span>
+    </div>
+    <div class="title">CLICK<b>WISE</b></div>
+    <div class="sub">Technology stack and full technical documentation of a multilingual cyber-safety platform against <b>phishing</b>, <b>digital arrest scams</b> and <b>malicious applications</b>.</div>
+  </div>
+  <div class="grid">
+    <div class="stat"><b>0</b><span>third-party npm packages: Node.js built-ins only</span></div>
+    <div class="stat"><b>3</b><span>languages: English · हिन्दी · ಕನ್ನಡ (235 UI strings each)</span></div>
+    <div class="stat"><b>69</b><span>scam-detection signals across 7 categories</span></div>
+    <div class="stat"><b>6</b><span>application screens</span></div>
+    <div class="stat"><b>18</b><span>quiz questions in 6 levels, plus a leaderboard</span></div>
+    <div class="stat"><b>16</b><span>automated tests (detector + REST API)</span></div>
+  </div>
+  <div class="small">Document date: 22 December 2026 · Runtime verified on Node.js v24.21.0 · Source folder: <code>clickwise/</code></div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="page-break">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>Project overview</li>
+    <li>Technology stack at a glance</li>
+    <li>System architecture</li>
+    <li>Frontend</li>
+    <li>Backend</li>
+    <li>REST API reference</li>
+    <li>Database design</li>
+    <li>Scam detection engine</li>
+    <li>Gamification: quiz, streaks, leaderboard</li>
+    <li>Internationalisation (i18n)</li>
+    <li>UI / design system</li>
+    <li>Content modules</li>
+    <li>Security and privacy</li>
+    <li>Testing and quality assurance</li>
+    <li>Project structure</li>
+    <li>Running, configuration and deployment</li>
+    <li>Limitations and future scope</li>
+  </ol>
+
+  <h2><span class="n">1</span>Project overview</h2>
+  <p><b>CLICKWISE</b> ("think before you click") is a web-based cyber-security awareness and detection platform built for Indian users. It addresses three major threats:</p>
+  <ul>
+    <li><b>Phishing:</b> fake bank, courier, shopping or government messages that steal logins, OTPs and money.</li>
+    <li><b>Digital arrest scams:</b> fraudsters posing as police, CBI, ED, customs or RBI officers who keep victims on video calls and extort money.</li>
+    <li><b>Malicious applications:</b> APK files, remote-control apps (AnyDesk, TeamViewer…) and banking trojans that read OTPs and take over phones.</li>
+  </ul>
+  <h3>Core features</h3>
+  <table>
+    <thead><tr><th style="width:26%">Feature</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Scam detector + risk meter</td><td>Analyses emails, SMS/WhatsApp messages, links and Android apps, and shows a 0–100 risk score on an animated 3D gauge with five risk bands and an explanation of every warning sign found.</td></tr>
+      <tr><td>Gmail-style layered detection</td><td>Checks sender authentication (SPF/DKIM/DMARC), sender identity, links, attachments and content, the same layers an inbox provider such as Gmail uses.</td></tr>
+      <tr><td>Quizzes (game-style)</td><td>A level map with 6 levels, hearts (lives), stars, combos, XP and a daily streak.</td></tr>
+      <tr><td>Leaderboard</td><td>Weekly league (resets every Monday) and all-time ranking, with a 3D podium for the top 3.</td></tr>
+      <tr><td>Q&amp;A section</td><td>9 searchable awareness questions with keyword highlighting.</td></tr>
+      <tr><td>Awareness page</td><td>3D flip cards for the three threats, a 5-step digital-arrest timeline and 5 golden rules.</td></tr>
+      <tr><td>Helplines and websites</td><td>1930, 112, cybercrime.gov.in, Sanchar Saathi (Chakshu), CERT-In, RBI Sachet, RBI CMS, Google Safe Browsing and VirusTotal, plus golden-hour steps.</td></tr>
+      <tr><td>Accounts</td><td>Real sign-up and sign-in with hashed passwords and server-side sessions; scan history and progress saved per user.</td></tr>
+      <tr><td>Multilingual</td><td>Full English, Hindi and Kannada interface, switchable at any time and remembered per user.</td></tr>
+      <tr><td>Themes</td><td>Light and dark themes with a circular reveal transition and image backgrounds.</td></tr>
+    </tbody>
+  </table>
+  <h3>Application screens (6)</h3>
+  <table>
+    <thead><tr><th style="width:8%">#</th><th style="width:22%">Screen</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>Intro</td><td>Hero headline, interactive 3D phone scene that follows the mouse, floating risk tags, call-to-action buttons, feature summary.</td></tr>
+      <tr><td>02</td><td>Sign in / Sign up</td><td>Tabbed auth form, spinning 3D cube (OTP/PIN/CVV/KYC), safety tip, friendly errors. An unregistered email switches the form to sign-up.</td></tr>
+      <tr><td>03</td><td>Scan</td><td>Email / SMS-WhatsApp / Link / App tabs, "Try a sample", 3D risk gauge, warning banner, advice, grouped signals, recent-scan history.</td></tr>
+      <tr><td>04</td><td>Play &amp; learn</td><td>HUD (streak, stars, XP), level map, level player overlay, leaderboard, Q&amp;A.</td></tr>
+      <tr><td>05</td><td>Helplines</td><td>9 helpline and website cards, 5 "if you have been scammed" steps.</td></tr>
+      <tr><td>06</td><td>Awareness</td><td>3 flip cards with red flags, digital arrest timeline, golden rules.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ STACK AT A GLANCE ============ -->
+<section class="page-break">
+  <h2><span class="n">2</span>Technology stack at a glance</h2>
+  <table>
+    <thead><tr><th style="width:20%">Layer</th><th style="width:30%">Technology</th><th>Purpose / notes</th></tr></thead>
+    <tbody>
+      <tr><td>Markup</td><td>HTML5 (semantic)</td><td>Single-page application shell: <code>index.html</code> with 6 <code>&lt;section&gt;</code> screens, ARIA roles and labels.</td></tr>
+      <tr><td>Styling</td><td>CSS3 (no framework)</td><td>Custom properties (design tokens), Grid, Flexbox, 3D transforms, <code>backdrop-filter</code> glassmorphism, keyframe animations, View Transitions, media queries.</td></tr>
+      <tr><td>Client logic</td><td>Vanilla JavaScript (ES2022 modules)</td><td>No React, Vue or jQuery. Native <code>import</code>/<code>export</code>, Fetch API, Canvas 2D, SVG, <code>Intl.DateTimeFormat</code>, <code>localStorage</code>, <code>matchMedia</code>.</td></tr>
+      <tr><td>Graphics</td><td>Inline SVG, Canvas 2D, CSS 3D</td><td>SVG risk gauge and icons, canvas confetti, CSS 3D phone, cube, podium and flip cards.</td></tr>
+      <tr><td>Typography</td><td>Google Fonts</td><td>Bricolage Grotesque (display), Instrument Sans (body), JetBrains Mono (numbers/code), Noto Sans Devanagari (Hindi), Noto Sans Kannada (Kannada).</td></tr>
+      <tr><td>Runtime</td><td>Node.js ≥ 22.13 (tested on v24.21.0)</td><td>JavaScript server runtime, ES modules (<code>"type": "module"</code>).</td></tr>
+      <tr><td>Web server</td><td><code>node:http</code></td><td>Hand-written HTTP server: JSON REST API plus static file serving. No Express.</td></tr>
+      <tr><td>Database</td><td>SQLite via <code>node:sqlite</code> (<code>DatabaseSync</code>)</td><td>Embedded relational database file <code>data/clickwise.db</code>, WAL journal mode, foreign keys, JSON1 functions (<code>json_extract</code>).</td></tr>
+      <tr><td>Cryptography</td><td><code>node:crypto</code></td><td>scrypt password hashing, random salts and session tokens, SHA-256 token hashing, constant-time comparison.</td></tr>
+      <tr><td>Testing</td><td><code>node:test</code> + <code>node:assert</code></td><td>Built-in test runner; 16 tests for the detector and the API.</td></tr>
+      <tr><td>Visual QA</td><td>Microsoft Edge (headless) + Chrome DevTools Protocol</td><td>Automated browser scripts drive the real UI and capture screenshots in both themes and all languages.</td></tr>
+      <tr><td>Package manager</td><td>npm (scripts only)</td><td><code>npm start</code>, <code>npm test</code>. Zero dependencies to install.</td></tr>
+      <tr><td>Version control</td><td>Git (<code>.gitignore</code> provided)</td><td>Excludes <code>data/</code> (database) and <code>node_modules/</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Design decision: zero dependencies.</b> Everything uses web-platform and Node.js built-ins. This removes supply-chain risk, avoids an <code>npm install</code> step, keeps the project small (about 300 KB of source), and makes it easy to explain in a viva or review.</div>
+
+  <h2><span class="n">3</span>System architecture</h2>
+  <svg viewBox="0 0 720 300" width="100%" role="img" aria-label="Architecture diagram">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#14122A"/></marker>
+      <linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#E6FBFF"/><stop offset="1" stop-color="#F1E8FF"/></linearGradient>
+    </defs>
+    <rect x="10" y="20" width="270" height="260" rx="14" fill="url(#gg)" stroke="#14122A"/>
+    <text x="24" y="44" font-size="14" font-weight="700">Browser (client)</text>
+    <rect x="24" y="58" width="242" height="34" rx="8" fill="#fff" stroke="#C9C6DA"/><text x="34" y="80" font-size="11">index.html · style.css · theme-init.js</text>
+    <rect x="24" y="100" width="242" height="34" rx="8" fill="#fff" stroke="#C9C6DA"/><text x="34" y="122" font-size="11">app.js: router, UI, quiz, leaderboard</text>
+    <rect x="24" y="142" width="242" height="34" rx="8" fill="#14122A"/><text x="34" y="164" font-size="11" fill="#3BE8FF">detector.js: scam engine (runs locally)</text>
+    <rect x="24" y="184" width="242" height="34" rx="8" fill="#fff" stroke="#C9C6DA"/><text x="34" y="206" font-size="11">i18n.js (EN/HI/KN) · data.js (content)</text>
+    <rect x="24" y="226" width="242" height="34" rx="8" fill="#fff" stroke="#C9C6DA"/><text x="34" y="248" font-size="11">localStorage: theme, language, guest progress</text>
+
+    <rect x="370" y="20" width="200" height="260" rx="14" fill="#fff" stroke="#14122A"/>
+    <text x="384" y="44" font-size="14" font-weight="700">Node.js server</text>
+    <text x="384" y="62" font-size="10.5" fill="#5E5B73">server.js · node:http</text>
+    <rect x="384" y="74" width="172" height="40" rx="8" fill="#F4F3FA"/><text x="394" y="92" font-size="10.5">Static files /public</text><text x="394" y="106" font-size="9.5" fill="#5E5B73">CSP + security headers</text>
+    <rect x="384" y="122" width="172" height="58" rx="8" fill="#F4F3FA"/><text x="394" y="140" font-size="10.5">REST API /api/*</text><text x="394" y="154" font-size="9.5" fill="#5E5B73">auth · progress · scans</text><text x="394" y="168" font-size="9.5" fill="#5E5B73">leaderboard · lang</text>
+    <rect x="384" y="188" width="172" height="40" rx="8" fill="#F4F3FA"/><text x="394" y="206" font-size="10.5">node:crypto</text><text x="394" y="220" font-size="9.5" fill="#5E5B73">scrypt · tokens · SHA-256</text>
+    <rect x="384" y="236" width="172" height="32" rx="8" fill="#F4F3FA"/><text x="394" y="256" font-size="10.5">Rate limiter (in-memory)</text>
+
+    <path d="M620 70 a40 14 0 0 1 80 0 v150 a40 14 0 0 1 -80 0 z" fill="#14122A"/>
+    <ellipse cx="660" cy="70" rx="40" ry="14" fill="#2A2650"/>
+    <text x="660" y="130" font-size="11" fill="#3BE8FF" text-anchor="middle">SQLite</text>
+    <text x="660" y="146" font-size="9" fill="#fff" text-anchor="middle">node:sqlite</text>
+    <text x="660" y="170" font-size="8.5" fill="#C9C6DA" text-anchor="middle">users · sessions</text>
+    <text x="660" y="183" font-size="8.5" fill="#C9C6DA" text-anchor="middle">progress · scans</text>
+    <text x="660" y="196" font-size="8.5" fill="#C9C6DA" text-anchor="middle">xp_events</text>
+
+    <line x1="282" y1="120" x2="366" y2="120" stroke="#14122A" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="366" y1="160" x2="282" y2="160" stroke="#14122A" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="290" y="112" font-size="9.5">fetch JSON + cookie</text>
+    <text x="300" y="176" font-size="9.5">JSON responses</text>
+    <line x1="572" y1="150" x2="616" y2="150" stroke="#14122A" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="574" y="142" font-size="9.5">SQL</text>
+  </svg>
+  <ul>
+    <li><b>Pattern:</b> Single-Page Application (SPA) with hash routing (<code>#intro</code>, <code>#signin</code>, <code>#scan</code>, <code>#quiz</code>, <code>#help</code>, <code>#aware</code>) plus a monolithic Node.js server that serves both the static files and the JSON API from one origin. Same origin means no CORS is needed.</li>
+    <li><b>Detection runs on the client.</b> <code>detector.js</code> is a pure ES module that runs in the browser, so message text is never uploaded. Only a short summary (at most 120 characters), the score and the level are saved for signed-in users.</li>
+    <li><b>Stateless pages, stateful server:</b> sessions live in the database; the browser holds only an HttpOnly cookie.</li>
+    <li><b>Shared code:</b> the same <code>detector.js</code>, <code>i18n.js</code> and <code>data.js</code> modules are imported by the browser and by the Node.js tests.</li>
+  </ul>
+</section>
+
+<!-- ============ FRONTEND ============ -->
+<section class="page-break">
+  <h2><span class="n">4</span>Frontend</h2>
+  <h3>4.1 Files and responsibilities</h3>
+  <table>
+    <thead><tr><th style="width:24%">File</th><th style="width:11%">Lines</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>public/index.html</code></td><td>325</td><td>App shell: top bar (logo, theme toggle, language switch, user chip), section rail 01–06, the 6 screens, overlay player, toast, confetti canvas.</td></tr>
+      <tr><td><code>public/css/style.css</code></td><td>548</td><td>Complete design system: light and dark tokens, components, 3D effects, animations, responsive rules.</td></tr>
+      <tr><td><code>public/js/app.js</code></td><td>658</td><td>Router, i18n rendering, theme switch, auth flow, scanner UI, gauge, recent scans, quiz engine, progress sync, leaderboard, Q&amp;A search, helplines, awareness, confetti.</td></tr>
+      <tr><td><code>public/js/detector.js</code></td><td>281</td><td>Scam detection engine: <code>analyzeEmail</code>, <code>analyzeSms</code>, <code>analyzeLink</code>, <code>analyzeApp</code>, <code>levelFor</code>.</td></tr>
+      <tr><td><code>public/js/i18n.js</code></td><td>435</td><td>235 UI strings × 3 languages, including 69 signal descriptions.</td></tr>
+      <tr><td><code>public/js/data.js</code></td><td>262</td><td>Quiz levels, FAQ, threats, timeline, rules, helplines, scanner samples (all trilingual).</td></tr>
+      <tr><td><code>public/js/theme-init.js</code></td><td>9</td><td>Runs before first paint to set the theme and prevent a wrong-theme flash.</td></tr>
+      <tr><td><code>public/img/</code></td><td>–</td><td><code>mark.svg</code> (logo/favicon), <code>bg-waves.jpg</code> (intro background), <code>bg-glow.jpg</code> (other screens).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Browser APIs and techniques used</h3>
+  <div class="two">
+    <ul>
+      <li><b>ES Modules</b> (<code>&lt;script type="module"&gt;</code>)</li>
+      <li><b>Fetch API</b> with same-origin credentials and a custom <code>X-Clickwise</code> header</li>
+      <li><b>Hash routing</b> via the <code>hashchange</code> event</li>
+      <li><b>localStorage</b>: <code>cw_lang</code>, <code>cw_theme</code>, <code>cw_guest_progress</code></li>
+      <li><b>matchMedia</b>: <code>prefers-color-scheme</code>, <code>prefers-reduced-motion</code></li>
+      <li><b>View Transitions API</b> (<code>document.startViewTransition</code>) for the circular theme reveal</li>
+      <li><b>Web Animations API</b> (<code>element.animate</code> with a <code>clip-path</code> keyframe)</li>
+    </ul>
+    <ul>
+      <li><b>Canvas 2D</b>: 140-particle confetti with gravity</li>
+      <li><b>SVG</b>: risk gauge (arc, ticks, needle), level-map path drawn from node positions</li>
+      <li><b>requestAnimationFrame</b>: score count-up, confetti, map redraw</li>
+      <li><b>Intl.DateTimeFormat</b>: localised timestamps (en-IN, hi-IN, kn-IN)</li>
+      <li><b>FormData</b>, <code>requestSubmit</code>, <code>pointermove</code> (3D tilt)</li>
+      <li><b>Safe DOM builder</b> <code>h(tag, attrs, ...children)</code>: user data is always inserted as text nodes, never via <code>innerHTML</code> (prevents XSS)</li>
+    </ul>
+  </div>
+
+  <h3>4.3 Client modules in app.js</h3>
+  <table>
+    <thead><tr><th style="width:24%">Module</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>State</td><td><code>{ lang, user, progress, kind, lastResult }</code>; <code>t(key, vars)</code> translates with <code>{placeholder}</code> substitution; <code>L(obj)</code> picks the current language from a <code>{en,hi,kn}</code> object.</td></tr>
+      <tr><td>Router</td><td>Shows one screen, highlights the rail, sets <code>body[data-screen]</code> (which selects the background image), loads the leaderboard on the quiz screen.</td></tr>
+      <tr><td>Theme</td><td>Toggle button with a 3D flipping sun/moon, saved choice, follows the OS until the user chooses, circular reveal from the button.</td></tr>
+      <tr><td>Auth</td><td>Sign-in/sign-up tabs; on <code>no_account</code> it switches to sign-up and keeps the typed data; merges guest progress into the account on login.</td></tr>
+      <tr><td>Scanner</td><td>4 input panes, permission chips, samples, calls the detector, renders the gauge, banner, advice and signals grouped by category; posts the scan to history.</td></tr>
+      <tr><td>Quiz engine</td><td>Level map, overlay player, hearts, combo pop-ups, explanations, end screen with stars, retry/next.</td></tr>
+      <tr><td>Progress sync</td><td>Guests: localStorage. Signed in: <code>PUT /api/progress</code>; the server's settled value is adopted.</td></tr>
+      <tr><td>Leaderboard</td><td>Week/all-time tabs, podium, ranks 4–10, pinned "you" row, reset countdown, "You climbed to #N" toast.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ BACKEND ============ -->
+<section class="page-break">
+  <h2><span class="n">5</span>Backend</h2>
+  <p>The backend is a single file, <code>server.js</code> (356 lines). It exports <code>openDb()</code> and <code>createApp()</code> so the tests can start an in-memory instance, and starts listening only when run directly.</p>
+  <table>
+    <thead><tr><th style="width:26%">Node.js built-in</th><th>Usage</th></tr></thead>
+    <tbody>
+      <tr><td><code>node:http</code></td><td><code>http.createServer(app.handle)</code>; routing table keyed by <code>"METHOD /path"</code>.</td></tr>
+      <tr><td><code>node:sqlite</code></td><td><code>DatabaseSync</code>, prepared statements (<code>prepare().run/get/all</code>), schema created idempotently at start-up.</td></tr>
+      <tr><td><code>node:crypto</code></td><td><code>scrypt</code> (64-byte key, 16-byte random salt), <code>randomBytes(32)</code> session tokens (base64url), <code>createHash('sha256')</code>, <code>timingSafeEqual</code>.</td></tr>
+      <tr><td><code>node:fs</code> / <code>node:path</code> / <code>node:url</code></td><td>Static file serving with path-traversal protection; database folder creation; module path resolution.</td></tr>
+      <tr><td><code>node:util</code></td><td><code>promisify(crypto.scrypt)</code> for async hashing.</td></tr>
+    </tbody>
+  </table>
+  <h3>5.1 Request pipeline</h3>
+  <ol>
+    <li>Security headers on every response: <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code>, <code>X-Frame-Options: DENY</code>.</li>
+    <li><code>/api/*</code> responses are JSON with <code>Cache-Control: no-store</code>. Every non-GET request must carry <code>X-Clickwise: 1</code> (a CSRF guard), otherwise the server returns 403.</li>
+    <li>JSON body limit of 64 KB (413 if exceeded); malformed JSON returns 400.</li>
+    <li>Errors are typed (<code>HttpError(status, code)</code>) and returned as <code>{"error": "code"}</code>; the client translates each code into the user's language.</li>
+    <li>Other paths serve files from <code>/public</code> with a <b>Content-Security-Policy</b>, MIME types and <code>Cache-Control: no-cache</code>.</li>
+  </ol>
+  <h3>5.2 Housekeeping</h3>
+  <ul>
+    <li>Expired sessions are purged at start-up and every hour (<code>setInterval(...).unref()</code>).</li>
+    <li>Database path and port come from environment variables (section 16).</li>
+  </ul>
+
+  <h2><span class="n">6</span>REST API reference</h2>
+  <table>
+    <thead><tr><th style="width:9%">Method</th><th style="width:20%">Path</th><th style="width:9%">Auth</th><th>Request → response</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td><code>/api/register</code></td><td>–</td><td><code>{name, email, password, lang}</code> → <code>{user}</code> + session cookie. Errors: <code>name_required</code>, <code>email_invalid</code>, <code>password_short</code>, <code>email_taken</code>.</td></tr>
+      <tr><td>POST</td><td><code>/api/login</code></td><td>–</td><td><code>{email, password}</code> → <code>{user}</code> + cookie. Errors: <code>no_account</code>, <code>bad_credentials</code>, <code>too_many_attempts</code> (429).</td></tr>
+      <tr><td>POST</td><td><code>/api/logout</code></td><td>–</td><td>Deletes the session and clears the cookie.</td></tr>
+      <tr><td>GET</td><td><code>/api/me</code></td><td>–</td><td><code>{user | null}</code> (name, email, lang).</td></tr>
+      <tr><td>POST</td><td><code>/api/lang</code></td><td>✔</td><td><code>{lang: en|hi|kn}</code>: saves the preferred language.</td></tr>
+      <tr><td>GET</td><td><code>/api/progress</code></td><td>✔</td><td><code>{progress | null}</code>: stars per level, xp, streak, best, lastDay.</td></tr>
+      <tr><td>PUT</td><td><code>/api/progress</code></td><td>✔</td><td>Sanitised and anti-cheat settled (section 9); logs the XP gained to <code>xp_events</code>.</td></tr>
+      <tr><td>GET</td><td><code>/api/scans</code></td><td>✔</td><td>Last 8 scans + <code>total</code> + <code>dangerous</code> (high/critical) counts.</td></tr>
+      <tr><td>POST</td><td><code>/api/scans</code></td><td>✔</td><td><code>{kind: email|sms|url|app, score 0–100, level, summary ≤120}</code>.</td></tr>
+      <tr><td>GET</td><td><code>/api/leaderboard?period=week|all</code></td><td>–</td><td><code>{period, resetsAt, top[10], me}</code>. Entries: rank, name ("First L."), initial, xp, stars, streak, me-flag. Never includes emails.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ DATABASE ============ -->
+<section class="page-break">
+  <h2><span class="n">7</span>Database design (SQLite)</h2>
+  <p>The database is one file (<code>data/clickwise.db</code>), opened with <code>PRAGMA journal_mode = WAL</code> and <code>PRAGMA foreign_keys = ON</code>. All child tables use <code>ON DELETE CASCADE</code>.</p>
+  <table>
+    <thead><tr><th style="width:15%">Table</th><th style="width:45%">Columns</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><b>users</b></td><td><code>id</code> PK AUTOINCREMENT, <code>name</code>, <code>email</code> UNIQUE (lower-cased), <code>pass_hash</code> (hex scrypt), <code>salt</code>, <code>lang</code> DEFAULT 'en', <code>created_at</code> (ms)</td><td>Accounts</td></tr>
+      <tr><td><b>sessions</b></td><td><code>token_hash</code> PK (SHA-256 of the cookie token), <code>user_id</code> FK, <code>expires_at</code></td><td>Login sessions (14 days); raw tokens are never stored</td></tr>
+      <tr><td><b>progress</b></td><td><code>user_id</code> PK/FK, <code>data</code> (JSON text), <code>updated_at</code></td><td>Quiz state: <code>{stars:{level:0–3}, xp, streak, best, lastDay}</code></td></tr>
+      <tr><td><b>scans</b></td><td><code>id</code> PK, <code>user_id</code> FK, <code>kind</code>, <code>score</code>, <code>level</code>, <code>summary</code>, <code>created_at</code>; index <code>(user_id, created_at DESC)</code></td><td>Scan history</td></tr>
+      <tr><td><b>xp_events</b></td><td><code>id</code> PK, <code>user_id</code> FK, <code>delta</code>, <code>created_at</code>; index <code>(created_at, user_id)</code></td><td>XP gain log for the weekly league</td></tr>
+    </tbody>
+  </table>
+  <p><b>Leaderboard queries:</b> all-time ranking uses <code>json_extract(data,'$.xp')</code> on <code>progress</code>; the weekly league sums <code>xp_events.delta</code> since Monday 00:00 (server time zone). Rank is computed as "players with more XP + 1", and ties go to whoever reached the score first.</p>
+
+  <h2><span class="n">8</span>Scam detection engine (<code>detector.js</code>)</h2>
+  <p>The engine is rule-based and modelled on the layered checks an inbox provider like Gmail runs before delivering mail. Each finding is a <b>signal</b> with a weight <i>w</i> between 0 and 1. Signals combine probabilistically, so many weak signals add up but the score can never exceed 100:</p>
+  <div class="formula">score = round( 100 × (1 − Π (1 − wᵢ)) ) − trust bonuses</div>
+  <p>Only the strongest instance of each signal id counts, so ten copies of the same bad link don't inflate the score. Risk bands:</p>
+  <p>
+    <span class="lvl" style="background:#1F9D6B">0–19 Looks safe</span>
+    <span class="lvl" style="background:#7DB443">20–39 Low risk</span>
+    <span class="lvl" style="background:#E0A100">40–59 Suspicious</span>
+    <span class="lvl" style="background:#F26A1B">60–79 High risk</span>
+    <span class="lvl" style="background:#E5253B">80–100 Scam alert</span>
+  </p>
+  <h3>8.1 Analysers and inputs</h3>
+  <table>
+    <thead><tr><th style="width:20%">Function</th><th style="width:34%">Inputs</th><th>Layers applied</th></tr></thead>
+    <tbody>
+      <tr><td><code>analyzeEmail</code></td><td>sender name, sender email, subject, body, raw headers (optional)</td><td>Authentication → identity → links → attachments → content → digital arrest</td></tr>
+      <tr><td><code>analyzeSms</code></td><td>sender number or ID (e.g. <code>VM-HDFCBK-S</code>), text</td><td>Sender checks → links → attachments → content → digital arrest</td></tr>
+      <tr><td><code>analyzeLink</code></td><td>a URL</td><td>Full URL analysis</td></tr>
+      <tr><td><code>analyzeApp</code></td><td>app/file name, install source, permissions, downloads, "a caller asked me"</td><td>Source, permissions, lures, remote tools, fake brands</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page-break">
+  <h3>8.2 Signal catalogue and weights</h3>
+  <table>
+    <thead><tr><th style="width:18%">Category</th><th style="width:28%">Signal</th><th style="width:9%">Weight</th><th>Trigger</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">Sender authentication</td><td>auth_spf/dkim_fail</td><td>0.35</td><td><code>spf=fail</code> / <code>dkim=fail</code> (or permerror) in Authentication-Results</td></tr>
+      <tr><td>auth_dmarc_fail</td><td>0.50</td><td><code>dmarc=fail</code>: the domain owner says to reject such mail</td></tr>
+      <tr><td>auth_*_weak · auth_missing</td><td>0.15 · 0.05</td><td>softfail / none / neutral · headers pasted but no results</td></tr>
+      <tr><td rowspan="5">Sender identity</td><td>id_freemail_brand</td><td>0.55</td><td>Bank, brand or "police/govt" name on gmail/yahoo/outlook and 9 other free mail domains</td></tr>
+      <tr><td>id_display_spoof</td><td>0.45</td><td>Display name says one brand, domain is another</td></tr>
+      <tr><td>id_replyto</td><td>0.30</td><td>Reply-To domain differs from the sender's</td></tr>
+      <tr><td>sender_lookalike / tld / punycode / fake_gov / hyphens</td><td>as link</td><td>URL checks applied to the sender domain</td></tr>
+      <tr><td>sms_foreign · sms_personal_brand · sms_personal</td><td>0.35 · 0.45 · 0.10</td><td>Non-+91 number · mobile number claiming a brand · personal number</td></tr>
+      <tr><td rowspan="7">Links</td><td>url_lookalike</td><td>0.60</td><td>Edit distance ≤1–2 from 27 official domains after de-confusing 0→o, 1→l, rn→m, vv→w</td></tr>
+      <tr><td>url_fake_gov · url_punycode</td><td>0.55 · 0.50</td><td>gov/police/court/cbi/rbi/customs outside .gov.in/.nic.in · <code>xn--</code> host</td></tr>
+      <tr><td>url_ip · url_at · url_brand_misuse</td><td>0.45</td><td>Raw IP host · "@" trick · one of 32 brand names on a non-official site</td></tr>
+      <tr><td>url_short · url_tld</td><td>0.30</td><td>16 known shorteners (bit.ly, tinyurl…) · 26 risky TLDs (.xyz, .top, .tk…)</td></tr>
+      <tr><td>url_malformed</td><td>0.35</td><td>Unparseable or disguised link</td></tr>
+      <tr><td>url_subdomains · url_hyphens · url_bait_words</td><td>0.20</td><td>&gt;4 labels · ≥2 hyphens · verify/kyc/reward/refund/claim… in a non-official URL</td></tr>
+      <tr><td>url_http</td><td>0.15</td><td>Plain http (not https)</td></tr>
+      <tr><td rowspan="2">Attachments</td><td>att_dangerous</td><td>0.60 (0.50 app)</td><td>.apk .exe .scr .bat .cmd .msi .js .vbs .jar .ps1 .hta .lnk .iso .img</td></tr>
+      <tr><td>att_locked · att_archive</td><td>0.35 · 0.15</td><td>Password-protected archive · .zip/.rar/.7z</td></tr>
+      <tr><td rowspan="3">Digital arrest pattern</td><td>da_pattern</td><td>0.60</td><td>Authority words (CBI, ED, NCB, customs, cyber police, TRAI, court…) <b>and</b> threat words (arrest, warrant, FIR, money laundering, drugs…)</td></tr>
+      <tr><td>da_isolation</td><td>0.60 / 0.35</td><td>"video call", "Skype", "stay on call", "don't tell anyone", "safe/verification account" (higher when combined with authority or threat)</td></tr>
+      <tr><td>da_partial · app_caller</td><td>0.25 · 0.55</td><td>Only authority or only threat · a stranger asked you to install an app</td></tr>
+      <tr><td rowspan="5">Message content</td><td>c_credentials</td><td>0.25–0.45</td><td>OTP, PIN, CVV, password, KYC, Aadhaar/PAN, net banking (+0.08 per term)</td></tr>
+      <tr><td>c_money</td><td>0.20–0.40</td><td>Lottery, prize, refund, gift card, task job, crypto, UPI, QR… (+0.07 per term)</td></tr>
+      <tr><td>c_urgency</td><td>0.12–0.30</td><td>Urgent, within 24 hours, blocked, suspended, final notice… (+0.06 per term)</td></tr>
+      <tr><td>c_remote_tool · c_app_lure</td><td>0.55 · 0.35</td><td>8 remote apps (AnyDesk, TeamViewer, QuickSupport, RustDesk, AirDroid, UltraViewer, Supremo, Alpemix) · "download/install the app"</td></tr>
+      <tr><td>c_generic · c_shouting · c_exclaim</td><td>0.10 · 0.08 · 0.06</td><td>"Dear customer" · &gt;50% capital letters · 4+ "!"</td></tr>
+      <tr><td rowspan="4">App risk</td><td>app_src_apk · link · website</td><td>0.55 · 0.45 · 0.30</td><td>Install source outside the Play Store / App Store</td></tr>
+      <tr><td>perm_accessibility · admin · unknown</td><td>0.50 · 0.45 · 0.40</td><td>Accessibility service · device admin · install unknown apps</td></tr>
+      <tr><td>perm_sms · overlay · screen · notifications · calls · contacts</td><td>0.35 · 0.35 · 0.35 · 0.25 · 0.20 · 0.15</td><td>Dangerous permissions; <b>perm_combo</b> (SMS + Accessibility, the banking-trojan combo) adds 0.50</td></tr>
+      <tr><td>app_remote · app_fake_brand · app_lure_name · app_few_downloads</td><td>0.70/0.25 · 0.50 · 0.40 · 0.15</td><td>Remote tool (higher if a caller asked) · brand name off-store · KYC/RTO/challan/PM-Kisan/wedding/invitation names · &lt;10k downloads</td></tr>
+      <tr><td>Trust (subtracted)</td><td colspan="2">t_auth_pass −10 · t_popular_store −8 · t_known_sender −5 · t_header −5</td><td>SPF+DKIM+DMARC pass · popular store app · official domain · registered business SMS header (XX-XXXXXX)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Keyword families are written in English, Hinglish, Hindi (Devanagari) and Kannada script. ASCII keywords are matched on word boundaries ("pin" does not match "shopping"); Indic phrases are matched as substrings.</p>
+</section>
+
+<!-- ============ GAMIFICATION ============ -->
+<section class="page-break">
+  <h2><span class="n">9</span>Gamification: quiz, streaks and leaderboard</h2>
+  <h3>9.1 Quiz levels</h3>
+  <table>
+    <thead><tr><th style="width:8%">Level</th><th style="width:30%">Theme</th><th>Topics covered (3 questions each, all trilingual, each with an explanation)</th></tr></thead>
+    <tbody>
+      <tr><td>1 🎣</td><td>Phishing basics</td><td>Fake KYC SMS with a short link, real vs look-alike SBI domain, brand name on a Gmail address</td></tr>
+      <tr><td>2 🚔</td><td>Digital arrest</td><td>"Digital arrest" isn't a legal procedure, fake "RBI verification account", isolation tactic</td></tr>
+      <tr><td>3 📱</td><td>Malicious apps</td><td>Wedding_Invitation.apk, torch app asking for SMS + Accessibility, AnyDesk "refund support"</td></tr>
+      <tr><td>4 💸</td><td>UPI &amp; money traps</td><td>A PIN is never needed to receive money, task/part-time job scam, fake electricity-disconnection SMS</td></tr>
+      <tr><td>5 📧</td><td>Read like a mail filter</td><td>DMARC fail meaning, most suspicious link (IP + http + brand), password-locked ZIP</td></tr>
+      <tr><td>6 🛡️</td><td>Scam-proof master</td><td>Golden hour and 1930, reporting on Chakshu, the "pause and verify" habit</td></tr>
+    </tbody>
+  </table>
+  <h3>9.2 Game rules</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:24%"><b>Hearts</b></td><td>3 per level; each wrong answer costs one; 0 hearts = level failed (explanations encourage a retry).</td></tr>
+      <tr><td><b>Unlocking</b></td><td>Levels unlock in order; the next open level bounces with a rotating dashed ring.</td></tr>
+      <tr><td><b>XP</b></td><td>Correct answer = 10 + (combo − 1) × 5; level-clear bonus = stars × 10. A perfect level earns 75 XP.</td></tr>
+      <tr><td><b>Stars</b></td><td>max(1, 3 − mistakes) on a cleared level; the best result per level is kept.</td></tr>
+      <tr><td><b>Combos</b></td><td>From 2 correct answers in a row, a pop-up appears: "Sharp!" → "Wise!" → "Scam-proof!" → "Unstoppable!" (translated).</td></tr>
+      <tr><td><b>Daily streak</b></td><td>Clearing a level on consecutive days adds 1; a missed day resets it to 1; the streak stays alive if you played today or yesterday; the best streak is kept.</td></tr>
+      <tr><td><b>Celebration</b></td><td>Animated star pop, canvas confetti, XP and streak summary, "Level N →" shortcut.</td></tr>
+    </tbody>
+  </table>
+  <h3>9.3 Leaderboard</h3>
+  <ul>
+    <li><b>This week:</b> sum of XP gained since Monday 00:00, with a live "resets in Xd Yh" countdown. <b>All time:</b> total XP.</li>
+    <li>Top 10 shown: a 3D podium (gold, silver and bronze blocks, a crown for #1) and rows 4–10 with 🔥 streak, ⭐ stars and XP.</li>
+    <li>The signed-in user is highlighted; if ranked below 10, their row is pinned underneath. Moving up triggers a "You climbed to #N" toast.</li>
+    <li><b>Privacy:</b> names are shortened to "First L."; emails are never sent to the client.</li>
+    <li><b>Anti-cheat (server-side):</b> XP and stars never decrease; one save adds at most <b>+100 XP</b>; the first upload of guest progress is capped at <b>500 XP</b>; all values are type-checked and clamped.</li>
+  </ul>
+
+  <h2><span class="n">10</span>Internationalisation (i18n)</h2>
+  <ul>
+    <li>Languages: <b>English (en)</b>, <b>Hindi (hi, हिन्दी)</b>, <b>Kannada (kn, ಕನ್ನಡ)</b>. Each has 235 keys; a test fails if the key sets ever differ.</li>
+    <li>Static text uses <code>data-i18n</code> / <code>data-i18n-ph</code> attributes; dynamic content uses <code>t()</code> and <code>L()</code>. Switching language re-renders everything instantly, including results already on screen and an open quiz question.</li>
+    <li>The choice is saved in localStorage and, for signed-in users, on the server (<code>users.lang</code>), so it follows the user to another device.</li>
+    <li><code>&lt;html lang&gt;</code> switches fonts automatically: Noto Sans Devanagari for Hindi and Noto Sans Kannada for Kannada, with adjusted headline sizes and line heights for Indic scripts.</li>
+    <li>Server error codes are language-neutral and translated on the client.</li>
+    <li>Translated content: UI, 69 signal descriptions, 18 quiz questions with options and explanations, 9 FAQs, threats, timeline, rules and 9 helpline descriptions.</li>
+  </ul>
+</section>
+
+<!-- ============ DESIGN ============ -->
+<section class="page-break">
+  <h2><span class="n">11</span>UI / design system</h2>
+  <p><b>Direction:</b> minimalist, creative, with a 3D image effect. The palette pairs ink with cyan + violet, over two image backgrounds (particle waves and neon glow) and frosted-glass cards.</p>
+  <h3>11.1 Themes</h3>
+  <table>
+    <thead><tr><th style="width:20%">Aspect</th><th>Light theme</th><th>Dark theme</th></tr></thead>
+    <tbody>
+      <tr><td>Base</td><td>Lavender paper <code>#EEEDF4</code>, ink <code>#14122A</code></td><td>Deep navy <code>#07061A</code>, text <code>#EDEBF7</code></td></tr>
+      <tr><td>Primary blocks</td><td>Ink buttons with cyan text</td><td>Cyan buttons with dark text</td></tr>
+      <tr><td>Background</td><td>Images under a pale frosted veil</td><td>Images at full strength with a soft vignette</td></tr>
+      <tr><td>Cards</td><td>White glass (blur 18px, saturate 1.3)</td><td>Navy glass (blur 18px)</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Accent colours:</b> cyan <code>#3BE8FF</code>, violet <code>#A855F7</code>. <b>Risk colours:</b> safe <code>#1F9D6B</code>, low <code>#7DB443</code>, medium <code>#E0A100</code>, high <code>#F26A1B</code>, critical <code>#E5253B</code>.</li>
+    <li>About 60 CSS custom properties per theme (surfaces, text, edges, glass, veil, banners, map, extrusion shadows), switched with <code>:root[data-theme="dark"]</code>.</li>
+    <li>The theme is chosen before first paint by <code>theme-init.js</code>; it follows <code>prefers-color-scheme</code> until the user picks one, and the switch plays a circular View Transitions reveal.</li>
+  </ul>
+  <h3>11.2 3D and motion effects</h3>
+  <div class="chips">
+    <span>Mouse-tracked 3D phone scene with floating layers (translateZ)</span><span>Extruded 3D headline and score digits (stacked text-shadow)</span>
+    <span>Layered 3D logo mark</span><span>Spinning 3D cube (sign-in)</span><span>3D tilted risk gauge with spring needle</span>
+    <span>Pressable 3D buttons and quiz options</span><span>Glossy 3D candy level nodes</span><span>3D podium rising animation</span>
+    <span>3D flip cards (awareness)</span><span>Rotating screen transitions (rotateY)</span><span>Flip-over sun/moon toggle</span>
+    <span>Crossfading, drifting image backgrounds</span><span>Scan-line sweep</span><span>Combo pop-ups</span><span>Canvas confetti</span><span>Film-grain overlay</span>
+  </div>
+  <h3>11.3 Responsiveness and accessibility</h3>
+  <ul>
+    <li>Breakpoints at <b>1080px</b> (single-column layouts) and <b>860px</b> (mobile: bottom navigation rail, stacked hero, compact controls).</li>
+    <li><code>prefers-reduced-motion</code> disables animations, confetti and the theme reveal.</li>
+    <li>Visible <code>:focus-visible</code> outlines, ARIA labels and roles (tablist, alert, status, aria-live toast, aria-pressed toggle), keyboard Escape closes the quiz, and colour is never the only cue (labels accompany every risk colour).</li>
+  </ul>
+
+  <h2><span class="n">12</span>Content modules</h2>
+  <table>
+    <thead><tr><th style="width:22%">Module</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td>Q&amp;A (9)</td><td>Video-call arrest, what phishing is, shared OTP by mistake, spotting malicious apps, how Gmail detects scams, hacked contacts, UPI PIN to receive, reporting fake websites, "drugs in your parcel" calls. Searchable with highlighted matches.</td></tr>
+      <tr><td>Threat cards (3)</td><td>Phishing, Digital arrest, Malicious apps: description plus 4 red flags each, with custom SVG art.</td></tr>
+      <tr><td>Digital arrest timeline (5)</td><td>The hook → the handover → the cage → the squeeze → the vanish (mule accounts).</td></tr>
+      <tr><td>Golden rules (5)</td><td>Never share OTP/PIN/CVV; no video-call arrests; official stores only; pause; call 1930 in the golden hour.</td></tr>
+      <tr><td>Helplines (9)</td><td><b>1930</b> National Cyber Crime Helpline · <b>112</b> Emergency · cybercrime.gov.in · sancharsaathi.gov.in (Chakshu) · cert-in.org.in · sachet.rbi.org.in · cms.rbi.org.in · Google Safe Browsing site check · virustotal.com.</td></tr>
+      <tr><td>Post-scam steps (5)</td><td>Report on 1930/portal; block cards and UPI through the bank; save evidence (screenshots, UTR); uninstall unknown apps and change passwords; file an FIR if asked.</td></tr>
+      <tr><td>Scanner samples (4)</td><td>Spoofed SBI phishing email with failing headers, digital arrest SMS, look-alike Amazon refund link, fake RTO e-challan APK.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section class="page-break">
+  <h2><span class="n">13</span>Security and privacy</h2>
+  <table>
+    <thead><tr><th style="width:26%">Concern</th><th>Measure implemented</th></tr></thead>
+    <tbody>
+      <tr><td>Password storage</td><td>scrypt (memory-hard KDF) with a unique 16-byte random salt per user; constant-time comparison. Passwords 8–200 characters.</td></tr>
+      <tr><td>Sessions</td><td>32-byte random token in an <b>HttpOnly, SameSite=Strict</b> cookie (<b>Secure</b> when <code>HTTPS=1</code>), valid for 14 days; only its SHA-256 hash is stored in the database; logout deletes it.</td></tr>
+      <tr><td>Brute force</td><td>8 failed logins per IP + email locks that pair out for 15 minutes (429).</td></tr>
+      <tr><td>CSRF</td><td>SameSite=Strict cookie plus a mandatory <code>X-Clickwise: 1</code> header on every state-changing request.</td></tr>
+      <tr><td>XSS</td><td>Strict CSP (<code>default-src 'self'</code>, no inline scripts, fonts only from Google Fonts); all user data rendered as text nodes; static SVG art is the only <code>innerHTML</code>.</td></tr>
+      <tr><td>Clickjacking / sniffing</td><td><code>X-Frame-Options: DENY</code>, <code>frame-ancestors 'none'</code>, <code>nosniff</code>, <code>no-referrer</code>.</td></tr>
+      <tr><td>Path traversal</td><td>Resolved file paths must stay inside <code>/public</code>, otherwise 403. Covered by a test.</td></tr>
+      <tr><td>Input validation</td><td>Whitelists for language, scan kind and level; integer range checks; length limits; email pattern; 64 KB body cap; SQL only through prepared statements (no injection).</td></tr>
+      <tr><td>Data minimisation</td><td>Messages are analysed in the browser and never uploaded; only a 120-character summary is stored for history. The leaderboard shows only first name + last initial.</td></tr>
+      <tr><td>Game integrity</td><td>Server-side XP caps, monotonic XP and stars, sanitised progress JSON.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">14</span>Testing and quality assurance</h2>
+  <p>Run with <code>npm test</code> (Node's built-in <code>node:test</code> runner). <b>16 of 16 tests pass.</b></p>
+  <div class="two">
+    <div>
+      <h3>Detector tests (10)</h3>
+      <ol>
+        <li>Score-to-level band mapping</li>
+        <li>Sample phishing email → critical, with auth, identity and link signals</li>
+        <li>Normal email with passing auth → safe</li>
+        <li>Digital arrest SMS → critical</li>
+        <li>Hindi and Kannada digital arrest text detected</li>
+        <li>"pin" not matched inside "shopping"</li>
+        <li>Link checks: IP, shortener, punycode, look-alike, fake gov, safe gov.in</li>
+        <li>App checks: malicious APK, safe app, remote tool</li>
+        <li>Every emitted signal translated in all 3 languages</li>
+        <li>All languages have identical key sets</li>
+      </ol>
+    </div>
+    <div>
+      <h3>API tests (6)</h3>
+      <ol>
+        <li>Register → me → logout → wrong password → unknown email → login</li>
+        <li>Validation errors and duplicate email (case-insensitive)</li>
+        <li>CSRF header required (403)</li>
+        <li>Progress and scans require auth; sanitisation; scan stats</li>
+        <li>Leaderboard: ranking, no emails, +100 XP cap, no decrease, guest view</li>
+        <li>Static serving and path-traversal block</li>
+      </ol>
+      <h3>Visual QA</h3>
+      <p>Headless Microsoft Edge driven over the Chrome DevTools Protocol (Node's built-in WebSocket) signs up, runs every scanner sample, plays quiz levels, switches languages and themes, and captures screenshots that were reviewed screen by screen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="page-break">
+  <h2><span class="n">15</span>Project structure</h2>
+<div class="tree">clickwise/
+├── server.js                 356 lines   HTTP server, REST API, SQLite, auth, leaderboard
+├── package.json               12 lines   scripts: start, test · engines: node ≥ 22.13 · 0 dependencies
+├── README.md                  42 lines   run instructions, detector summary, API table
+├── .gitignore                            data/, node_modules/
+├── data/                                 clickwise.db (created on first run; not committed)
+├── docs/                                 this document (HTML + PDF)
+├── public/
+│   ├── index.html            325 lines   SPA shell and 6 screens
+│   ├── css/style.css         548 lines   design system, light/dark themes, 3D effects
+│   ├── js/app.js             658 lines   application logic
+│   ├── js/detector.js        281 lines   scam detection engine
+│   ├── js/i18n.js            435 lines   235 strings × EN / HI / KN
+│   ├── js/data.js            262 lines   quiz, FAQ, awareness, helplines, samples
+│   ├── js/theme-init.js        9 lines   pre-paint theme selection
+│   └── img/                              mark.svg · bg-waves.jpg (735×410) · bg-glow.jpg (735×490)
+└── test/
+    ├── detector.test.js       69 lines   10 detector tests
+    └── server.test.js        112 lines    6 API tests</div>
+
+  <h2><span class="n">16</span>Running, configuration and deployment</h2>
+  <h3>16.1 Local</h3>
+<div class="tree">cd clickwise
+npm start        # http://localhost:8080
+npm test         # 16 tests</div>
+  <h3>16.2 Environment variables</h3>
+  <table>
+    <thead><tr><th style="width:22%">Variable</th><th style="width:28%">Default</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>PORT</code></td><td>8080</td><td>HTTP port (set automatically by most hosts)</td></tr>
+      <tr><td><code>CLICKWISE_DB</code></td><td><code>./data/clickwise.db</code></td><td>Database file path (point it at a persistent volume in production)</td></tr>
+      <tr><td><code>HTTPS</code></td><td>unset</td><td><code>1</code> adds the <code>Secure</code> flag to the session cookie (use behind HTTPS)</td></tr>
+      <tr><td><code>TZ</code></td><td>host default (often UTC)</td><td>e.g. <code>Asia/Kolkata</code>, so the weekly league resets at Monday midnight IST</td></tr>
+    </tbody>
+  </table>
+  <h3>16.3 Deployment options</h3>
+  <table>
+    <thead><tr><th style="width:24%">Target</th><th style="width:16%">Suitability</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Railway / Fly.io</td><td>Recommended</td><td>Deploy from GitHub; add a volume at <code>/data</code>; set <code>CLICKWISE_DB=/data/clickwise.db</code>, <code>HTTPS=1</code>, <code>TZ=Asia/Kolkata</code>.</td></tr>
+      <tr><td>VPS (DigitalOcean, Lightsail…)</td><td>Good</td><td>Node 22.13+, a process manager (pm2), Caddy or Nginx for HTTPS.</td></tr>
+      <tr><td>LAN demo</td><td>Good</td><td><code>npm start</code>, then open <code>http://&lt;PC-IP&gt;:8080</code> from devices on the same Wi-Fi.</td></tr>
+      <tr><td>Vercel</td><td>Needs changes</td><td>Serverless functions have no persistent disk, so the SQLite file can't live there. It needs a hosted database (e.g. Turso/libSQL or Neon Postgres) and an API adapter.</td></tr>
+      <tr><td>Render free / Netlify / GitHub Pages</td><td>Not suitable</td><td>No persistent disk, or static hosting only.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">17</span>Limitations and future scope</h2>
+  <ul>
+    <li><b>Rule-based detection:</b> it can't query live blocklists or reputation services; a future version could add Google Safe Browsing / VirusTotal APIs or a machine-learning text classifier trained on Indian scam messages.</li>
+    <li><b>No email verification</b> or password reset (would need an SMTP or email service).</li>
+    <li><b>The rate limiter is in memory</b> and keyed by socket IP; behind a proxy it should read <code>X-Forwarded-For</code>, and it resets on restart.</li>
+    <li>The leaderboard's anti-cheat caps per-save gains, but replaying levels still earns XP (by design).</li>
+    <li>The Hindi and Kannada translations should be reviewed by native speakers.</li>
+    <li>The background images are 735px wide; higher-resolution versions (≥1920px) would look sharper on large screens.</li>
+    <li>Possible extensions: a browser extension that scans links in place, screenshot/OCR scanning, voice input in regional languages, a PWA for offline use, an admin dashboard with scam-trend analytics, community scam reports.</li>
+  </ul>
+  <div class="foot-note">CLICKWISE · cyber safety awareness project · Emergency 112 · Cyber fraud helpline 1930 · cybercrime.gov.in</div>
+</section>
+
+</body>
+</html>

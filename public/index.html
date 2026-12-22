@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLICKWISE · Think before you click</title>
+  <meta name="description" content="Cyber safety platform: scam meter for phishing, digital arrest scams and malicious apps, awareness quizzes, helplines. English, Hindi, Kannada.">
+  <script src="js/theme-init.js"></script>
+  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Kannada:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-layer bg-waves"></div>
+    <div class="bg-layer bg-glow"></div>
+    <div class="bg-veil"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#intro" aria-label="CLICKWISE home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-word">CLICK<b>WISE</b></span>
+    </a>
+    <div class="top-right">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <span class="tb-inner" aria-hidden="true">
+          <span class="tb-face tb-sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></span>
+          <span class="tb-face tb-moon"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></span>
+        </span>
+      </button>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en">EN</button>
+        <button data-lang="hi">हिं</button>
+        <button data-lang="kn">ಕ</button>
+      </div>
+      <div class="user" id="userChip" hidden>
+        <span class="avatar" id="userAvatar"></span>
+        <span id="userHello"></span>
+        <button class="link" id="logoutBtn" data-i18n="auth.out"></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Sections">
+    <a href="#intro"  data-n="01"><span data-i18n="nav.intro"></span></a>
+    <a href="#signin" data-n="02"><span data-i18n="nav.signin"></span></a>
+    <a href="#scan"   data-n="03"><span data-i18n="nav.scan"></span></a>
+    <a href="#quiz"   data-n="04"><span data-i18n="nav.quiz"></span></a>
+    <a href="#help"   data-n="05"><span data-i18n="nav.help"></span></a>
+    <a href="#aware"  data-n="06"><span data-i18n="nav.aware"></span></a>
+  </nav>
+
+  <main id="stage">
+
+    <!-- 01 · INTRO -->
+    <section class="screen" id="intro">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <p class="kicker" data-i18n="intro.kicker"></p>
+          <h1 class="mega">
+            <span data-i18n="intro.title1"></span>
+            <span class="mega-line2" data-i18n="intro.title2"></span>
+            <span class="mega-accent" data-i18n="intro.title3"></span>
+          </h1>
+          <p class="lead" data-i18n="intro.lead"></p>
+          <div class="cta-row">
+            <a class="btn btn-ink" href="#signin" data-i18n="intro.cta"></a>
+            <a class="btn btn-ghost" href="#scan" data-i18n="intro.cta2"></a>
+          </div>
+          <ul class="feature-row">
+            <li><b data-i18n="intro.f1"></b><span data-i18n="intro.f1d"></span></li>
+            <li><b data-i18n="intro.f2"></b><span data-i18n="intro.f2d"></span></li>
+            <li><b data-i18n="intro.f3"></b><span data-i18n="intro.f3d"></span></li>
+          </ul>
+        </div>
+
+        <div class="scene" id="heroScene" aria-hidden="true">
+          <div class="scene-inner">
+            <div class="orb"></div>
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="bubble-head"><span class="dot-red"></span><span data-i18n="intro.phone.sender"></span></div>
+                <div class="bubble" data-i18n="intro.phone.msg"></div>
+                <div class="scanline"></div>
+              </div>
+            </div>
+            <div class="float-tag tag-score"><b>94</b><span data-i18n="intro.phone.tag"></span></div>
+            <div class="float-tag tag-shield">
+              <svg viewBox="0 0 48 56"><path d="M24 2 44 10v16c0 14-9 24-20 28C13 50 4 40 4 26V10z"/><path class="tick" d="m15 28 7 7 12-14"/></svg>
+            </div>
+            <div class="float-chip chip-a">SPF ✕</div>
+            <div class="float-chip chip-b">bit.ly/…</div>
+            <div class="float-chip chip-c">.apk</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · SIGN IN -->
+    <section class="screen" id="signin">
+      <div class="auth-wrap">
+        <div class="auth-art" aria-hidden="true">
+          <div class="cube">
+            <div class="face f1">🔐</div><div class="face f2">OTP</div><div class="face f3">PIN</div>
+            <div class="face f4">CVV</div><div class="face f5">KYC</div><div class="face f6">✕</div>
+          </div>
+          <p class="auth-tip" data-i18n="auth.tip"></p>
+        </div>
+        <div class="card auth-card tilt">
+          <div class="seg" role="tablist">
+            <button role="tab" data-mode="in" class="on" data-i18n="auth.tab.in"></button>
+            <button role="tab" data-mode="up" data-i18n="auth.tab.up"></button>
+          </div>
+          <h2 id="authTitle"></h2>
+          <p class="muted" data-i18n="auth.sub"></p>
+          <form id="authForm" novalidate>
+            <label class="field" id="nameField" hidden>
+              <span data-i18n="auth.name"></span>
+              <input name="name" autocomplete="name" maxlength="60">
+            </label>
+            <label class="field">
+              <span data-i18n="auth.email"></span>
+              <input name="email" type="email" autocomplete="email" required maxlength="254">
+            </label>
+            <label class="field">
+              <span data-i18n="auth.password"></span>
+              <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200">
+              <small class="muted" data-i18n="auth.pwhint"></small>
+            </label>
+            <p class="form-error" id="authError" role="alert"></p>
+            <button class="btn btn-ink wide" type="submit" id="authSubmit"></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · SCAN -->
+    <section class="screen" id="scan">
+      <header class="screen-head">
+        <h2 data-i18n="scan.title"></h2>
+        <p class="muted" data-i18n="scan.sub"></p>
+      </header>
+      <div class="scan-grid">
+        <div class="card scan-input">
+          <div class="seg seg-4" role="tablist" id="scanTabs">
+            <button data-kind="email" class="on" data-i18n="scan.tab.email"></button>
+            <button data-kind="sms" data-i18n="scan.tab.sms"></button>
+            <button data-kind="url" data-i18n="scan.tab.url"></button>
+            <button data-kind="app" data-i18n="scan.tab.app"></button>
+          </div>
+
+          <form id="scanForm" novalidate>
+            <div class="pane" data-pane="email">
+              <div class="row2">
+                <label class="field"><span data-i18n="scan.fromName"></span><input name="fromName" maxlength="120"></label>
+                <label class="field"><span data-i18n="scan.fromAddress"></span><input name="fromAddress" maxlength="254"></label>
+              </div>
+              <label class="field"><span data-i18n="scan.subject"></span><input name="subject" maxlength="300"></label>
+              <label class="field"><span data-i18n="scan.body"></span><textarea name="body" rows="5" maxlength="20000"></textarea></label>
+              <details class="field">
+                <summary data-i18n="scan.headers"></summary>
+                <textarea name="headers" rows="4" maxlength="20000" class="mono"></textarea>
+                <small class="muted" data-i18n="scan.headersHint"></small>
+              </details>
+            </div>
+
+            <div class="pane" data-pane="sms" hidden>
+              <label class="field"><span data-i18n="scan.sender"></span><input name="sender" maxlength="40"></label>
+              <label class="field"><span data-i18n="scan.text"></span><textarea name="text" rows="7" maxlength="5000"></textarea></label>
+            </div>
+
+            <div class="pane" data-pane="url" hidden>
+              <label class="field"><span data-i18n="scan.url"></span><input name="url" class="mono" maxlength="2000" placeholder="https://"></label>
+            </div>
+
+            <div class="pane" data-pane="app" hidden>
+              <label class="field"><span data-i18n="scan.appName"></span><input name="appName" maxlength="120"></label>
+              <label class="field"><span data-i18n="scan.source"></span>
+                <select name="source">
+                  <option value="store" data-i18n="src.store"></option>
+                  <option value="website" data-i18n="src.website"></option>
+                  <option value="link" data-i18n="src.link"></option>
+                  <option value="apk" data-i18n="src.apk"></option>
+                </select>
+              </label>
+              <fieldset class="field">
+                <legend data-i18n="scan.perms"></legend>
+                <div class="chips" id="permChips"></div>
+              </fieldset>
+              <div class="row2">
+                <label class="field"><span data-i18n="scan.downloads"></span>
+                  <select name="downloads">
+                    <option value="unknown" data-i18n="dl.unknown"></option>
+                    <option value="few" data-i18n="dl.few"></option>
+                    <option value="many" data-i18n="dl.many"></option>
+                  </select>
+                </label>
+                <label class="check"><input type="checkbox" name="callerAsked"><span data-i18n="scan.caller"></span></label>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-ink" type="submit" data-i18n="scan.run"></button>
+              <button class="btn btn-ghost" type="button" id="sampleBtn" data-i18n="scan.sample"></button>
+              <button class="btn btn-text" type="reset" data-i18n="scan.clear"></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card scan-result" id="scanResult">
+          <div class="meter" id="meter">
+            <svg viewBox="0 0 300 180" class="meter-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="arcGrad" x1="0" x2="1">
+                  <stop offset="0" stop-color="#1F9D6B"/><stop offset=".35" stop-color="#9BC53D"/>
+                  <stop offset=".55" stop-color="#F2B400"/><stop offset=".75" stop-color="#F26A1B"/><stop offset="1" stop-color="#E5253B"/>
+                </linearGradient>
+              </defs>
+              <path class="arc-base" d="M30 160 A120 120 0 0 1 270 160"/>
+              <path class="arc-fill" id="arcFill" d="M30 160 A120 120 0 0 1 270 160"/>
+              <g class="ticks" id="ticks"></g>
+              <g class="needle" id="needle"><path d="M150 160 L146 56 L150 46 L154 56 Z"/><circle cx="150" cy="160" r="11"/><circle class="hub" cx="150" cy="160" r="4"/></g>
+            </svg>
+            <div class="meter-readout">
+              <div class="score" id="scoreNum">--</div>
+              <div class="level-pill" id="levelPill" data-i18n="scan.empty"></div>
+            </div>
+          </div>
+          <div class="banner" id="banner" hidden></div>
+          <p class="advice" id="advice"></p>
+          <div id="signalList" class="signals"></div>
+          <p class="disclaimer muted" data-i18n="scan.disclaimer"></p>
+        </div>
+      </div>
+
+      <div class="card recent" id="recentCard">
+        <div class="recent-head"><h3 data-i18n="scan.recent"></h3><span class="muted" id="recentStats"></span></div>
+        <ul id="recentList"></ul>
+      </div>
+    </section>
+
+    <!-- 04 · QUIZ + Q&A -->
+    <section class="screen" id="quiz">
+      <header class="screen-head">
+        <h2 data-i18n="quiz.title"></h2>
+        <p class="muted" data-i18n="quiz.sub"></p>
+      </header>
+      <div class="hud">
+        <div class="hud-item streak"><span class="flame" aria-hidden="true">🔥</span><b id="hudStreak">0</b><span data-i18n="quiz.streak"></span><small id="hudBest"></small></div>
+        <div class="hud-item"><span aria-hidden="true">⭐</span><b id="hudStars">0</b><span data-i18n="quiz.stars"></span></div>
+        <div class="hud-item"><span aria-hidden="true">⚡</span><b id="hudXp">0</b><span data-i18n="quiz.xp"></span></div>
+        <p class="muted save-note" id="saveNote" data-i18n="quiz.saveNote" hidden></p>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card map-card">
+          <svg class="map-path" id="mapPath" viewBox="0 0 400 760" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <ol class="map" id="levelMap"></ol>
+        </div>
+
+        <div class="quiz-side">
+          <div class="card lb-card" id="lbCard">
+            <div class="lb-head">
+              <h3><span aria-hidden="true">🏆</span> <span data-i18n="lb.title"></span></h3>
+              <div class="seg lb-seg" role="tablist">
+                <button data-period="week" class="on" data-i18n="lb.week"></button>
+                <button data-period="all" data-i18n="lb.all"></button>
+              </div>
+            </div>
+            <p class="muted lb-sub" id="lbSub"></p>
+            <div class="podium" id="podium"></div>
+            <ol class="lb-list" id="lbList"></ol>
+            <div class="lb-me" id="lbMe" hidden></div>
+          </div>
+
+          <div class="card qa-card">
+            <h3 data-i18n="qa.title"></h3>
+            <input class="qa-search" id="qaSearch" type="search" data-i18n-ph="qa.search">
+            <div id="faqList" class="faq"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level player (overlay) -->
+      <div class="overlay" id="player" hidden>
+        <div class="card player-card">
+          <div class="player-top">
+            <button class="icon-btn" id="playerClose" aria-label="Close">✕</button>
+            <div class="progress"><i id="progressBar"></i></div>
+            <div class="hearts" id="hearts"></div>
+          </div>
+          <div id="playerBody"></div>
+        </div>
+        <div class="combo" id="combo"></div>
+      </div>
+    </section>
+
+    <!-- 05 · HELPLINES -->
+    <section class="screen" id="help">
+      <header class="screen-head">
+        <h2 data-i18n="help.title"></h2>
+        <p class="muted" data-i18n="help.sub"></p>
+      </header>
+      <div class="help-grid" id="helpGrid"></div>
+      <div class="card steps-card">
+        <h3 data-i18n="help.steps"></h3>
+        <ol class="steps">
+          <li data-i18n="help.s1"></li><li data-i18n="help.s2"></li><li data-i18n="help.s3"></li>
+          <li data-i18n="help.s4"></li><li data-i18n="help.s5"></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 · AWARENESS -->
+    <section class="screen" id="aware">
+      <header class="screen-head">
+        <h2 data-i18n="aware.title"></h2>
+        <p class="muted" data-i18n="aware.sub"></p>
+      </header>
+      <div class="flip-row" id="flipRow"></div>
+      <div class="aware-bottom">
+        <div class="card">
+          <h3 data-i18n="aware.timeline"></h3>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div class="card rules-card">
+          <h3 data-i18n="aware.rules"></h3>
+          <ol class="rules" id="rules"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="foot.made"></span>
+    <a href="tel:1930" class="foot-sos" data-i18n="foot.emergency"></a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
